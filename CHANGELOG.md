@@ -6,6 +6,11 @@ each release also has notes with upgrade steps on the
 
 ## [Unreleased]
 
+### Added
+- **Live demo** at https://depthark.github.io/wattllama/: the real page with sample data, nothing to
+  install. Built from `public/` by `tools/demo/build.mjs` on every push to `main`.
+- First row in the community results (RTX 4070), and a list of the hardware most wanted there.
+
 ### Fixed
 - llama.cpp router: a model unloaded on purpose (for example to free the GPU for another
   program) was loaded straight back when WattLlama's poll had listed it as loaded a moment

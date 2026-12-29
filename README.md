@@ -21,6 +21,11 @@
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-a06bff">
 </p>
 
+<p align="center">
+  <b><a href="https://depthark.github.io/wattllama/">Live demo</a></b> (sample data, nothing to install) ·
+  <a href="#install">Install</a> · <a href="RESULTS.md">Community results</a>
+</p>
+
 ![WattLlama tour: overview, hardware, models, light and dark theme](docs/tour.gif)
 
 ## Why
