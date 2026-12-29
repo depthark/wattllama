@@ -25,6 +25,7 @@ Ollama and LM Studio. One Node.js process, no npm dependencies, served on 127.0.
 | `public/` | The page: plain HTML, CSS, JavaScript, no build step. `app.js` polls `/api/*` and draws canvas charts |
 | `install.ps1`, `uninstall.ps1`, `start.ps1` | Windows: scheduled task at logon, `start.ps1` restarts the server if it stops |
 | `install.sh`, `uninstall.sh`, `start.sh` | Linux: systemd user service; `start.sh` only where there is no systemd user session |
+| `tools/demo/` | The public demo on GitHub Pages (`.github/workflows/pages.yml`): `build.mjs` records the answers of `server.mjs --demo`, `demo.js` replays them in the browser. A new API call in `app.js` must be added to the list in `build.mjs`; nothing of the building PC may get in |
 | `tests/` | `node:test` suites, fake engines (`helpers.mjs`, `fake-lms.mjs`), fake `/proc` and `/sys` trees |
 | `data/` | `power.db` and the Windows log. Git-ignored, like `.env` |
 
