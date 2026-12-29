@@ -7,7 +7,7 @@
 <p align="center">
   <b>How many watts does your local LLM really burn?</b><br>
   A live power, temperature and energy-per-token dashboard for <b>Windows and Linux</b> PCs running
-  <b>llama.cpp</b>, <b>Ollama</b> or <b>LM Studio</b>.<br>
+  <b>llama.cpp</b>, <b>Ollama</b>, <b>LM Studio</b> or <b>Strata</b>.<br>
   No drivers, no admin rights, no Docker, no npm packages. One small Node.js process.
 </p>
 
@@ -16,7 +16,7 @@
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4">
   <img alt="Linux" src="https://img.shields.io/badge/Linux-systemd-FCC624">
   <img alt="Node.js 22.13+" src="https://img.shields.io/badge/Node.js-22.13%2B-339933">
-  <img alt="Engines" src="https://img.shields.io/badge/engines-llama.cpp%20%7C%20Ollama%20%7C%20LM%20Studio-ffd23f">
+  <img alt="Engines" src="https://img.shields.io/badge/engines-llama.cpp%20%7C%20Ollama%20%7C%20LM%20Studio%20%7C%20Strata-ffd23f">
   <img alt="0 dependencies" src="https://img.shields.io/badge/dependencies-0-2ee6d6">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-a06bff">
 </p>
@@ -156,7 +156,7 @@ estimated from load and marked "(est.)". `./uninstall.sh` removes it.
 
 ## Connect your engine
 
-All three are found automatically on their default ports. An engine that is not running costs
+All of them are found automatically on their default ports. An engine that is not running costs
 nothing; it is asked again every 10 s and appears when you start it.
 
 | Engine | Found at | Tokens | Generating now |
@@ -164,6 +164,7 @@ nothing; it is asked again every 10 s and appears when you start it.
 | **llama.cpp** `llama-server`, router too | `DASH_LLAMA_URL` (:8080) | exact from its log (`DASH_LLAMA_LOG`) or `--metrics`; else `/slots` (close) | `/slots` |
 | **Ollama** (the app, the service or `ollama serve`) | `OLLAMA_HOST` or :11434 | exact from its log (Windows: `server.log`, Linux: the systemd journal); else `/slots` (close) | the model's llama-server `/slots` |
 | **LM Studio** (Developer → Start server) | `DASH_LMSTUDIO_URL` (:1234) | exact, LM Studio's own stats via `lms log stream` | each prediction's exact duration, counted when it ends |
+| **[Strata](https://github.com/Niko1221/Strata)** | `DASH_STRATA_URL` (:8080) | exact, Strata's own `/metrics` | `/metrics` |
 
 <details>
 <summary>Details per engine</summary>
@@ -188,6 +189,10 @@ always with an explicit port, so it never launches LM Studio. Prompts and replie
 stream; WattLlama reads only the model name and the numbers, and never stores, logs or shows text.
 LM Studio reports a prediction only when it is finished, so its busy time is counted from its exact
 duration at that moment, and the page shows it as idle while it generates. Tested with llmster 0.0.25.
+
+**Strata.** Everything comes from the server's `/metrics`: exact tokens, prefill and generation time and
+draft acceptance per request. If yours runs on another port, set `DASH_STRATA_URL`; with an API key, also
+`DASH_STRATA_API_KEY`. Tested with Strata 0.2.44.
 
 **Something else?** vLLM, KoboldCpp, llama-swap, Jan, … An adapter is one file:
 see [CONTRIBUTING.md](CONTRIBUTING.md#adding-an-engine).
@@ -291,7 +296,7 @@ month. Export it as CSV from the links next to the chart ranges, or as a report 
 
 | | LLM tokens & energy per token | Power history (kWh) | GPU + CPU sensors | Runs without admin / root | Setup |
 |---|---|---|---|---|---|
-| **WattLlama** (Windows + Linux) | ✅ per model, per run, 3 engines | ✅ | ✅ (Windows: + LHM) | ✅ | one script |
+| **WattLlama** (Windows + Linux) | ✅ per model, per run, 4 engines | ✅ | ✅ (Windows: + LHM) | ✅ | one script |
 | [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) | ❌ | ❌ (log file) | ✅ GPU | admin | GUI app |
 | [HWiNFO](https://www.hwinfo.com) | ❌ | ❌ (CSV log) | ✅ | admin driver | GUI app |
 | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) | ❌ | ❌ | ✅ | admin driver | GUI app (WattLlama can read it) |
@@ -305,7 +310,7 @@ Tools that also connect energy and tokens (checked against their own documentati
 
 | | Energy per token | Counts | History | Engines | Platforms | Setup |
 |---|---|---|---|---|---|---|
-| **WattLlama** | ✅ Wh / 1k tokens, above-idle, prefill↔generation split | **whole PC**: GPU + CPU + RAM measured, rest estimated | ✅ minutes, reports, heatmap | llama.cpp, Ollama, LM Studio | Windows, Linux | one script, no dependencies |
+| **WattLlama** | ✅ Wh / 1k tokens, above-idle, prefill↔generation split | **whole PC**: GPU + CPU + RAM measured, rest estimated | ✅ minutes, reports, heatmap | llama.cpp, Ollama, LM Studio, Strata | Windows, Linux | one script, no dependencies |
 | [InferenceInquire](https://github.com/nisesen/llamacpp-dashboard) | ✅ Wh / 1k tokens, cost | GPU | ✅ 2 years, alerts | llama.cpp | agent on Linux (NVIDIA); dashboard in Docker anywhere | Docker Compose |
 | [llmtop](https://github.com/ProgrammerPeasant/llmtop) | ✅ J / token, API-cost equivalent | GPU (NVML) | session | Ollama (llama.cpp planned) | Linux, Windows | `cargo install`, a proxy in front of Ollama |
 | [otop](https://github.com/TiniLLM/ollama-token-monitor) | ❌ tok/s only | – | ❌ | Ollama | macOS (Apple GPU); Linux without GPU panel | Python, a proxy in front of Ollama |
@@ -383,6 +388,7 @@ Everything lives in `.env` (see [.env.example](.env.example)); all settings are 
 | `DASH_OLLAMA_LOG` | Windows: `%LOCALAPPDATA%\Ollama\server.log` | Ollama's log file, for exact token counts |
 | `DASH_OLLAMA_JOURNAL` / `DASH_OLLAMA_UNIT` | `1` / `ollama` | Linux: read the service's journal (`0` = off) |
 | `DASH_LMSTUDIO_URL` | `http://127.0.0.1:1234` | empty = off |
+| `DASH_STRATA_URL` / `DASH_STRATA_API_KEY` | `http://127.0.0.1:8080` / – | empty = off / if the server requires a key |
 | `DASH_LMSTUDIO_API_KEY` / `DASH_LMSTUDIO_LMS` | – / found | if the server requires a token / path to `lms` |
 | `DASH_ALERTS`, `DASH_ALERT_*` | on, see [Alerts](#alerts) | alert rules; `DASH_ALERT_WEBHOOK` sends them to your phone |
 | `DASH_PRICE_PER_KWH` / `DASH_CURRENCY` | – | optional cost: all-in price per kWh from your bill, e.g. `0.30` / `EUR` |

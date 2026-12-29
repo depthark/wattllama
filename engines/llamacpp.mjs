@@ -33,6 +33,7 @@ export function create({ env, addTokens, addRequest = () => {} }) {
   async function targets() {
     // Router: /models lists every model with status.value; single server: no status.
     const data = (await getJSON(`${url}/models`, { headers })).data || [];
+    if (data.some((m) => m.owned_by === "strata")) throw new Error("a Strata server: strata.mjs reads it");
     if (!data.some((m) => m.status)) {
       singleModel = modelId(data[0]?.id);
       kindOf.set(singleModel, kind(data[0]));
