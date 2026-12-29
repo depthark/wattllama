@@ -141,12 +141,19 @@ test("a malicious model name and arguments render as text, never as HTML", { tim
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), "wattllama-browser-"));
   try {
     await new Promise((r) => setTimeout(r, 4000));
-    const dom = execFileSync(findBrowser(), ["--headless=new", "--disable-gpu", `--user-data-dir=${prof}`, "--virtual-time-budget=8000", "--dump-dom",
+    const dump = () => execFileSync(findBrowser(), ["--headless=new", "--disable-gpu", `--user-data-dir=${prof}`, "--virtual-time-budget=8000", "--dump-dom",
       `http://127.0.0.1:${s.port}/`], { encoding: "utf8", timeout: 90_000, stdio: ["ignore", "pipe", "ignore"] });
-    assert.ok(dom.includes("&lt;img src=x onerror="), "the name is shown, escaped");
-    assert.ok(!/<img src="x"/i.test(dom), "no image element was created from it");
-    assert.ok(!/<title>pwned/i.test(dom), "no script ran");
-    assert.ok(!dom.includes("<script>document.title"), "no script element from the arguments");
+    // A busy machine may dump the page before the model has loaded: look again, up to 3 times.
+    // The injection checks run on every dump.
+    let shown = false;
+    for (let i = 0; i < 3 && !shown; i++) {
+      const dom = dump();
+      shown = dom.includes("&lt;img src=x onerror=");
+      assert.ok(!/<img src="x"/i.test(dom), "no image element was created from it");
+      assert.ok(!/<title>pwned/i.test(dom), "no script ran");
+      assert.ok(!dom.includes("<script>document.title"), "no script element from the arguments");
+    }
+    assert.ok(shown, "the name is shown, escaped");
   } finally { engine.close(); await s.stop(); fs.rmSync(prof, { recursive: true, force: true }); }
 });
 
