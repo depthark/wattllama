@@ -8,7 +8,7 @@ changing anything; [CONTRIBUTING.md](CONTRIBUTING.md) has the engine adapter int
 A local dashboard that connects a PC's power draw to the tokens its local LLMs generate: whole-PC
 watts (GPU, CPU and RAM measured, the rest estimated), per-minute history in SQLite, and per model
 and per run tokens, busy time, energy and Wh per 1,000 tokens. Windows and Linux, llama.cpp,
-Ollama and LM Studio. One Node.js process, no npm dependencies, served on 127.0.0.1:8091.
+Ollama, LM Studio and Strata. One Node.js process, no npm dependencies, served on 127.0.0.1:8091.
 
 ## Layout
 

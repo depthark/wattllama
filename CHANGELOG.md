@@ -7,6 +7,7 @@ each release also has notes with upgrade steps on the
 ## [Unreleased]
 
 ### Added
+- **Strata** engine: exact tokens, speeds and draft acceptance from its `/metrics` (`DASH_STRATA_URL`).
 - **Live demo** at https://depthark.github.io/wattllama/: the real page with sample data, nothing to
   install. Built from `public/` by `tools/demo/build.mjs` on every push to `main`.
 - First row in the community results (RTX 4070), and a list of the hardware most wanted there.

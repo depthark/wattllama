@@ -37,7 +37,7 @@ test("server: security rules, endpoints, AMD GPU via LibreHardwareMonitor", { ti
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "wattllama-srv-"));
   const env = { ...process.env, DASH_PORT: "0",   // the OS picks a free port; the server logs it (no race with parallel tests)
     DASH_HOST: "127.0.0.1", DASH_DATA_DIR: dataDir, DASH_LHM_URL: lhm.url,
-    DASH_LLAMA_URL: "", DASH_OLLAMA_URL: "", DASH_LMSTUDIO_URL: "", DASH_TOKEN: "", DASH_TASKS: "", DASH_ALLOW_POWER_LIMIT: "0",
+    DASH_LLAMA_URL: "", DASH_OLLAMA_URL: "", DASH_LMSTUDIO_URL: "", DASH_STRATA_URL: "", DASH_TOKEN: "", DASH_TASKS: "", DASH_ALLOW_POWER_LIMIT: "0",
     DASH_PRICE_PER_KWH: "6,5", DASH_CURRENCY: "CZK",
     DASH_ALERT_WEBHOOK: "http://127.0.0.1:9/hook-SECRET-topic" };     // local and unreachable: no traffic leaves the test
   const srv = spawn(process.execPath, ["--no-warnings", path.join(ROOT, "server.mjs"), "--demo"], { env, stdio: ["ignore", "pipe", "pipe"] });

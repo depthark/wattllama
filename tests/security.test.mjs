@@ -27,7 +27,7 @@ function request(port, p, headers = {}) {
 async function startServer(extraEnv = {}, args = ["--demo"]) {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "wattllama-sec-"));
   const env = { ...process.env, DASH_PORT: "0", DASH_HOST: "127.0.0.1", DASH_DATA_DIR: dataDir, DASH_LLAMA_URL: "", DASH_OLLAMA_URL: "",
-    DASH_LMSTUDIO_URL: "", DASH_TOKEN: "", DASH_TASKS: "", DASH_ALERT_WEBHOOK: "", DASH_PI_DIR: path.join(dataDir, "nopi"), ...extraEnv };
+    DASH_LMSTUDIO_URL: "", DASH_STRATA_URL: "", DASH_TOKEN: "", DASH_TASKS: "", DASH_ALERT_WEBHOOK: "", DASH_PI_DIR: path.join(dataDir, "nopi"), ...extraEnv };
   const srv = spawn(process.execPath, ["--no-warnings", path.join(ROOT, "server.mjs"), ...args], { env, stdio: ["ignore", "pipe", "pipe"] });
   let out = ""; srv.stdout.on("data", (d) => out += d); srv.stderr.on("data", (d) => out += d);
   for (let i = 0; i < 50 && !/WattLlama on/.test(out); i++) await new Promise((r) => setTimeout(r, 200));

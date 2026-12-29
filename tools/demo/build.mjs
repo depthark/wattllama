@@ -32,7 +32,7 @@ const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.st
 const dead = "http://127.0.0.1:9";
 Object.assign(env, { DASH_HOST: "127.0.0.1", DASH_PORT: String(port), DASH_DATA_DIR: tmp, DASH_PI_DIR: path.join(tmp, "none"), DASH_TASKS: "",
   DASH_TOKEN: "", DASH_ALERT_WEBHOOK: "", DASH_PRICE_PER_KWH: "", DASH_CURRENCY: "", DASH_ALLOW_POWER_LIMIT: "0", DASH_LHM_URL: "",
-  DASH_LLAMA_LOG: "", DASH_LLAMA_URL: dead, DASH_OLLAMA_URL: dead, DASH_LMSTUDIO_URL: dead,
+  DASH_LLAMA_LOG: "", DASH_LLAMA_URL: dead, DASH_OLLAMA_URL: dead, DASH_LMSTUDIO_URL: dead, DASH_STRATA_URL: dead,
   DASH_REST_W: "35", DASH_PSU_EFF: "0.88", TZ: "UTC" });
 const srv = spawn(process.execPath, ["--no-warnings", "--import", pathToFileURL(path.join(HERE, "clock.mjs")).href, path.join(ROOT, "server.mjs"), "--demo"],
   { env, stdio: "ignore" });
