@@ -13,7 +13,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(H
 const REPO = "https://github.com/depthark/wattllama";
 const out = path.resolve(process.argv[2] || path.join(ROOT, "site"));
 
-const CHAT = "Qwen3.6-35B-A3B-Q4_K_M", SMALL = "d1-3B-Q4_K_M";
+const CHAT = "Qwen4-35B-A3B-Q4_K_M", SMALL = "d1-3B-Q4_K_M";
 const SETUP = { pi: null, tasks: null, engines: [{ engine: "llama.cpp", models: [
   { id: CHAT, status: "loaded", kind: "text", args: [["ctx-size", "65536"], ["n-gpu-layers", "99"], ["flash-attn", "on"], ["jinja", ""]] },
   { id: SMALL, status: "loaded", kind: "text", args: [["ctx-size", "8192"], ["n-gpu-layers", "99"]] }] }] };

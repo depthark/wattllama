@@ -358,7 +358,7 @@ function seedDemo() {
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const now = Math.floor(Date.now() / 60_000) * 60_000;
-  const CHAT = "Qwen3.6-35B-A3B-Q4_K_M", SMALL = "d1-3B-Q4_K_M";
+  const CHAT = "Qwen4-35B-A3B-Q4_K_M", SMALL = "d1-3B-Q4_K_M";
   db.exec("BEGIN");
   let open = null;
   for (let ts = now - 14 * 86400_000; ts < now; ts += 60_000) {
